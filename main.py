@@ -43,6 +43,12 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+        for objects in asteroids:
+            for bullets in shots:
+                if bullets.collides_with(objects) == True:
+                    log_event("asteroid_shot")
+                    bullets.kill()
+                    objects.split()
         pygame.display.flip()
         
         dt = clock.tick(60) / 1000
